@@ -9,6 +9,12 @@ const connection = "attendance-analytics";
 const vegaLiteSpec: VisualizationSpec = {
     $schema: "https://vega.github.io/schema/vega-lite/v6.json",
     encoding: {
+        color: {
+            field: "Status",
+            type: "nominal",
+            scale: { range: ["var(--color-data-1)", "var(--color-data-2)", "var(--color-data-3)", "var(--color-data-4)", "var(--color-data-5)", "var(--color-data-6)", "var(--color-data-7)", "var(--color-data-8)", "var(--color-data-9)", "var(--color-data-10)"] },
+            legend: null,
+        },
         x: {
             field: "EmployeeDays",
             type: "quantitative",

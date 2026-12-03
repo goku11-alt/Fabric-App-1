@@ -6,6 +6,7 @@ import baseQuery from "./summary.dax?raw";
 const connection = "attendance-analytics";
 
 export const columnMetadata: ColumnMetadataMap = {
+    "Calendar[Month]": { name: "Month", displayName: "Month" },
     "[Attendance Rate]": { name: "AttendanceRate", displayName: "Attendance rate", format: "0.0%" },
     "[Total Employees]": { name: "TotalEmployees", displayName: "Employees", format: "#,0" },
     "[Unplanned Absence Days]": { name: "UnplannedAbsenceDays", displayName: "Unplanned absence days", format: "#,0" },

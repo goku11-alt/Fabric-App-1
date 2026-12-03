@@ -1,0 +1,10 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Organization'[Department],
+    /*__FILTER_ARGUMENTS__*/
+    "Late Arrivals", CALCULATE(COUNTROWS(Attendance), Attendance[LateMinutes] > 0),
+    "Late Minutes", SUM(Attendance[LateMinutes]),
+    "Missing Punches", SUM(Attendance[MissingPunch]),
+    "Unplanned Absence Days", SUM(Attendance[UnplannedAbsenceFlag])
+)
+ORDER BY [Missing Punches] DESC

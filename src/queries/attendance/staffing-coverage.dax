@@ -1,0 +1,13 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Organization'[Department],
+    'Organization'[Location],
+    'Organization'[Shift],
+    /*__FILTER_ARGUMENTS__*/
+    "Required Employee Days", SUM(StaffingRequirement[RequiredHeadcount]),
+    "Present Employee Days", [Present Employee Days],
+    "Coverage Rate", DIVIDE([Present Employee Days], SUM(StaffingRequirement[RequiredHeadcount])),
+    "Overtime Hours", SUM(Attendance[OvertimeHours]),
+    "Estimated Overtime Cost INR", SUM(Attendance[EstimatedOvertimeCostINR])
+)
+ORDER BY [Coverage Rate] ASC

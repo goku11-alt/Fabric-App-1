@@ -1,0 +1,3 @@
+EVALUATE
+DISTINCT('Organization'[Department])
+ORDER BY 'Organization'[Department]

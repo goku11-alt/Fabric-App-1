@@ -1,5 +1,6 @@
 EVALUATE
 SUMMARIZECOLUMNS(
+    'Calendar'[Month],
     /*__FILTER_ARGUMENTS__*/
     "Attendance Rate", [Attendance Rate],
     "Total Employees", [Total Employees],
@@ -7,3 +8,4 @@ SUMMARIZECOLUMNS(
     "Late Minutes", SUM(Attendance[LateMinutes]),
     "Estimated Absence Cost INR", SUM(Attendance[EstimatedAbsenceCostINR])
 )
+ORDER BY 'Calendar'[Month]

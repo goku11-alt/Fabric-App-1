@@ -12,6 +12,7 @@ import { dataService } from "@microsoft/rayfin-data";
 import { functionsService } from "@microsoft/rayfin-functions";
 import type { AppConnectorsSchema } from "@/lib/connectors";
 import { connectorConfigs, connectorRuntimes } from "@/lib/connectors";
+import type { AttendanceAppSchema } from "../../rayfin/data/schema";
 
 /**
  * Infer the app's client type from its registered services so their typed
@@ -27,7 +28,7 @@ function createClient(baseUrl: string, publishableKey: string) {
         publishableKey,
         auth: browserSession({ storage: true }),
         services: {
-            data: dataService(),
+            data: dataService<AttendanceAppSchema>(),
             functions: functionsService(),
             connectors: connectorsService<AppConnectorsSchema>({
                 configs: connectorConfigs,

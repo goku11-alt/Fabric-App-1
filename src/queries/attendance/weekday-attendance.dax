@@ -1,0 +1,11 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Calendar'[Weekday],
+    'Organization'[Department],
+    /*__FILTER_ARGUMENTS__*/
+    FILTER(VALUES('Calendar'[IsWorkday]), 'Calendar'[IsWorkday] = 1),
+    "Attendance Rate", [Attendance Rate],
+    "Attendance Target", AVERAGE(Employee[AttendanceTarget]),
+    "Present Employee Days", [Present Employee Days]
+)
+ORDER BY 'Calendar'[Weekday], 'Organization'[Department]

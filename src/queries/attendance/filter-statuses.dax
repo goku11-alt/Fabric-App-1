@@ -1,0 +1,3 @@
+EVALUATE
+DISTINCT(Attendance[Status])
+ORDER BY Attendance[Status]

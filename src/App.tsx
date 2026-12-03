@@ -5,10 +5,10 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-import AttendanceDashboard from "./components/attendance-dashboard";
+import PharmacyDashboard from "./components/pharmacy-dashboard";
 
 function App() {
-    return <AttendanceDashboard />;
+    return <PharmacyDashboard />;
 }
 
 export default App;

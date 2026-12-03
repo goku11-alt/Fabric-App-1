@@ -1,0 +1,3 @@
+EVALUATE
+DISTINCT('Organization'[Shift])
+ORDER BY 'Organization'[Shift]

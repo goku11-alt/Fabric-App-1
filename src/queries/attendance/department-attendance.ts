@@ -28,7 +28,7 @@ const vegaLiteSpec: VisualizationSpec = {
         ],
     },
     layer: [
-        { mark: { type: "bar", cornerRadiusEnd: 3 } },
+        { mark: { type: "bar", cornerRadiusEnd: 3, color: "var(--color-data-3)" } },
         {
             mark: { type: "text", style: "labelHorizontal" },
             encoding: { text: { field: "LateMinutes", type: "quantitative" } },

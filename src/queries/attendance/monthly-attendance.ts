@@ -26,8 +26,8 @@ const vegaLiteSpec: VisualizationSpec = {
         ],
     },
     layer: [
-        { mark: "line" },
-        { mark: "point" },
+        { mark: { type: "line", color: "var(--color-data-1)", strokeWidth: 3 } },
+        { mark: { type: "point", color: "var(--color-data-2)", filled: true, size: 70 } },
     ],
 };
 
