@@ -1,0 +1,10 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Organization'[Department],
+    /*__FILTER_ARGUMENTS__*/
+    "Attendance Rate", [Attendance Rate],
+    "Present Employee Days", [Present Employee Days],
+    "Late Minutes", SUM(Attendance[LateMinutes]),
+    "Unplanned Absence Days", SUM(Attendance[UnplannedAbsenceFlag])
+)
+ORDER BY [Attendance Rate] DESC

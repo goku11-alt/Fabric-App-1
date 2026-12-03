@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    Attendance[Status],
+    /*__FILTER_ARGUMENTS__*/
+    "Employee Days", [Scheduled Employee Days],
+    "Missing Punches", SUM(Attendance[MissingPunch])
+)
+ORDER BY [Employee Days] DESC

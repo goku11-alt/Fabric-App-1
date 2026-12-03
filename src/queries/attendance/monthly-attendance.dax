@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Calendar'[Month],
+    /*__FILTER_ARGUMENTS__*/
+    "Attendance Rate", [Attendance Rate]
+)
+ORDER BY 'Calendar'[Month]

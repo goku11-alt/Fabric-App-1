@@ -18,3 +18,14 @@ services:
     folder: dist
     buildCommand: npm run build:fabric
     indexDocument: index.html
+connectors:
+  - name: attendance-analytics
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 1a7b25fd-a1ad-443c-b81c-fbead497c400
+      itemId: cf562952-de21-4c9f-b279-e31e523989e5
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

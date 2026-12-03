@@ -5,13 +5,10 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-import { EmptyStatePreview } from "./EmptyStatePreview";
+import AttendanceDashboard from "./components/attendance-dashboard";
 
-// Replace the starter content early with a simple app shell.
-// Mount validated visuals in batches as they become ready.
-// Then remove this import, EmptyStatePreview.tsx, and empty-state-preview-world-map.png.
 function App() {
-    return <EmptyStatePreview />;
+    return <AttendanceDashboard />;
 }
 
 export default App;

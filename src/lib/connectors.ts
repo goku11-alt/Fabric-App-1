@@ -30,13 +30,22 @@ export type SemanticModelConnectors = TypedConnectorsApi<Record<string, FabricSe
 // line above; the CLI will then print the required wiring instead of
 // rewriting it.
 
+import { fabricSemanticModel } from '@microsoft/rayfin-connector-fabric-semanticmodel';
 import type {
-  ConnectorConfig,
+  ConnectorConfigs,
   ConnectorsRuntime,
 } from '@microsoft/rayfin-connectors';
 
-export type AppConnectorsSchema = Record<string, never>;
+import { connectorConfig as attendanceAnalyticsConfig, type AttendanceAnalyticsSchema as attendanceAnalyticsSchema } from '../../rayfin/connectors/attendance-analytics/schema';
 
-export const connectorConfigs: Record<string, ConnectorConfig> = {};
+export type AppConnectorsSchema = {
+  'attendance-analytics': attendanceAnalyticsSchema;
+};
 
-export const connectorRuntimes: ConnectorsRuntime = {};
+export const connectorConfigs = {
+  'attendance-analytics': attendanceAnalyticsConfig,
+} satisfies ConnectorConfigs<AppConnectorsSchema>;
+
+export const connectorRuntimes: ConnectorsRuntime = {
+  'attendance-analytics': fabricSemanticModel(),
+};
